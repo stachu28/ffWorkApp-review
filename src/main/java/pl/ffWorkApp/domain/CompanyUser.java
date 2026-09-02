@@ -10,14 +10,6 @@ public class CompanyUser extends User {
         this.taxId = taxId;
     }
 
-    public String getCompanyName() {
-        return companyName;
-    }
-
-    public String getTaxId() {
-        return taxId;
-    }
-
     @Override
     public String toString() {
         return "UserID: " + getUserId() + ", name: " + getDisplayName() + ", email: " + getEmail() +

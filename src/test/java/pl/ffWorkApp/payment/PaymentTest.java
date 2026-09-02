@@ -1,8 +1,6 @@
 package pl.ffWorkApp.payment;
 
 import pl.ffWorkApp.money.Money;
-import pl.ffWorkApp.payment.CardPayment;
-import pl.ffWorkApp.payment.PaymentStatus;
 
 public class PaymentTest {
     static void main(String[] args) {
