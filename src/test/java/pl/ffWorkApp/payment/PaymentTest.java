@@ -11,7 +11,7 @@ public class PaymentTest {
         CardPayment testPayment = new CardPayment(amount, "Tst-001", "4321");
         System.out.println("Payment ID: " + testPayment.getPaymentId());
         System.out.println("Amount: " + testPayment.getAmount());
-        System.out.println("Card last 4 digits: " + testPayment.getLast4());
+        System.out.println("Card last 4 digits: " + testPayment.getCardLastFourDigits());
         System.out.println("Payment status: " + testPayment.getStatus());
 
         System.out.println("\n* Initial Status Test *");

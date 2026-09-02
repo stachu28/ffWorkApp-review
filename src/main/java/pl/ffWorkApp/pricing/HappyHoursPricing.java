@@ -9,15 +9,16 @@ import java.math.RoundingMode;
 import java.time.LocalTime;
 
 public class HappyHoursPricing implements PricingPolicy {
-    BigDecimal discount = BigDecimal.valueOf(30);
+    private static final BigDecimal HAPPY_HOURS_DISCOUNT = BigDecimal.valueOf(30);
+    private static final int MINUTES_IN_HOUR = 60;
 
     @Override
     public Money price(Booking booking) {
         BigDecimal hours = BigDecimal.valueOf(TimeUtils.durationMinutes(booking.getStart(), booking.getEnd()))
-                .divide(BigDecimal.valueOf(60), 2, RoundingMode.HALF_UP);
+                .divide(BigDecimal.valueOf(MINUTES_IN_HOUR), 2, RoundingMode.HALF_UP);
         Money price = booking.getResource().hourlyRate().multiply(hours);
         if (isHappyHours(booking)) {
-            return price.applyDiscount(discount);
+            return price.applyDiscount(HAPPY_HOURS_DISCOUNT);
         }
         return price;
     }

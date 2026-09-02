@@ -3,6 +3,7 @@ package pl.ffWorkApp.domain;
 import pl.ffWorkApp.money.Money;
 
 public class Device extends Resource {
+    private static final Money BASE_DEVICE_RATE = Money.of("40");
     private final int quantity;
 
     public Device(String name, int quantity) {
@@ -17,7 +18,7 @@ public class Device extends Resource {
 
     @Override
     protected Money baseRatePerHour() {
-        return Money.of("40");
+        return BASE_DEVICE_RATE;
     }
 
     @Override

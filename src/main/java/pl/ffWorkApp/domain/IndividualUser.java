@@ -17,7 +17,7 @@ public class IndividualUser extends User {
 
     @Override
     public String toString() {
-        return "UserID: " + userID + ", name: " + displayName + ", email: " + email + ", student: "
+        return "UserID: " + getUserID() + ", name: " + getDisplayName() + ", email: " + getEmail() + ", student: "
                 + (isStudent ? "yes, student id: " + studentId : "no");
     }
 }

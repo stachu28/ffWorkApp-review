@@ -20,7 +20,7 @@ public class CompanyUser extends User {
 
     @Override
     public String toString() {
-        return "UserID: " + userID + ", name: " + displayName + ", email: " + email +
+        return "UserID: " + getUserID() + ", name: " + getDisplayName() + ", email: " + getEmail() +
                 ", company: " + companyName + ", tax ID: " + taxId;
     }
 }

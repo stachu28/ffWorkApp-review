@@ -3,18 +3,18 @@ package pl.ffWorkApp.payment;
 import pl.ffWorkApp.money.Money;
 
 public class CardPayment extends Payment {
-    private final String last4;
+    private final String cardLastFourDigits;
 
     public CardPayment(Money amount, String paymentId, String last4) {
         super(amount, paymentId);
         if (last4 == null || !last4.matches("\\d{4}")) {
             throw new IllegalArgumentException("Card's 'last four digits' must contain exactly 4 digits");
         }
-        this.last4 = last4;
+        this.cardLastFourDigits = last4;
     }
 
-    public String getLast4() {
-        return last4;
+    public String getCardLastFourDigits() {
+        return cardLastFourDigits;
     }
 
     @Override
@@ -28,6 +28,6 @@ public class CardPayment extends Payment {
     @Override
     public String toString() {
         return "Payment ID : " + getPaymentId() + ", amount: " + getAmount() + ", status: " + getStatus()
-                + " - card payment, last four digits: " + getLast4();
+                + " - card payment, last four digits: " + getCardLastFourDigits();
     }
 }

@@ -1,15 +1,15 @@
 package pl.ffWorkApp.domain;
 
 abstract public class User {
-    String email;
-    String displayName;
-    long userID;
+    private String email;
+    private String displayName;
+    private long userId;
     private static long nextId = 1;
 
     public User(String email, String displayName) {
         this.email = email;
         this.displayName = displayName;
-        this.userID = nextId++;
+        this.userId = nextId++;
     }
 
     public String getEmail() {
@@ -17,13 +17,23 @@ abstract public class User {
     }
 
     public void setEmail(String email) {
+        validateEmail(email);
+        this.email = email;
+    }
+
+    private void validateEmail(String email) {
         if (email != null && email.matches("^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+$")) {
             this.email = email;
         } else {
             throw new IllegalArgumentException("Email Incorrect!");
         }
     }
+
+    public String getDisplayName() {
+        return displayName;
+    }
+
     public long getUserID() {
-        return userID;
+        return userId;
     }
 }
