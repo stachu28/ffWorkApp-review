@@ -1,12 +1,13 @@
 package pl.ffWorkApp.domain;
 
 public class IndividualUser extends User {
-    private boolean isStudent;
-    private long studentId;
+    private final boolean isStudent;
+    private final long studentId;
 
     public IndividualUser(String email, String displayName) {
         super(email, displayName);
         this.isStudent = false;
+        studentId = 0;
     }
 
     public IndividualUser(String email, String displayName, long studentId) {
@@ -17,7 +18,7 @@ public class IndividualUser extends User {
 
     @Override
     public String toString() {
-        return "UserID: " + getUserID() + ", name: " + getDisplayName() + ", email: " + getEmail() + ", student: "
+        return "UserID: " + getUserId() + ", name: " + getDisplayName() + ", email: " + getEmail() + ", student: "
                 + (isStudent ? "yes, student id: " + studentId : "no");
     }
 }

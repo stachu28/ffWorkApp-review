@@ -1,8 +1,8 @@
 package pl.ffWorkApp.domain;
 
 public class CompanyUser extends User {
-    private String companyName;
-    private String taxId;
+    private final String companyName;
+    private final String taxId;
 
     public CompanyUser(String email, String displayName, String companyName, String taxId) {
         super(email, displayName);
@@ -20,7 +20,7 @@ public class CompanyUser extends User {
 
     @Override
     public String toString() {
-        return "UserID: " + getUserID() + ", name: " + getDisplayName() + ", email: " + getEmail() +
+        return "UserID: " + getUserId() + ", name: " + getDisplayName() + ", email: " + getEmail() +
                 ", company: " + companyName + ", tax ID: " + taxId;
     }
 }

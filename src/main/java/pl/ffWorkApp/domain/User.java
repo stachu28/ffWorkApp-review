@@ -2,8 +2,8 @@ package pl.ffWorkApp.domain;
 
 abstract public class User {
     private String email;
-    private String displayName;
-    private long userId;
+    private final String displayName;
+    private final long userId;
     private static long nextId = 1;
 
     public User(String email, String displayName) {
@@ -22,9 +22,7 @@ abstract public class User {
     }
 
     private void validateEmail(String email) {
-        if (email != null && email.matches("^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+$")) {
-            this.email = email;
-        } else {
+        if (email == null || !email.matches("^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+$")) {
             throw new IllegalArgumentException("Email Incorrect!");
         }
     }
@@ -33,7 +31,7 @@ abstract public class User {
         return displayName;
     }
 
-    public long getUserID() {
+    public long getUserId() {
         return userId;
     }
 }

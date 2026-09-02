@@ -1,4 +1,4 @@
-package test.java.pl.ffWorkApp.payment;
+package pl.ffWorkApp.payment;
 
 import pl.ffWorkApp.money.Money;
 import pl.ffWorkApp.payment.CardPayment;
