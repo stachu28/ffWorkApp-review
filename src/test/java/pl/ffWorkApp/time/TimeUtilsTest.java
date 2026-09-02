@@ -1,6 +1,4 @@
-package test.java.pl.ffWorkApp.time;
-
-import pl.ffWorkApp.time.TimeUtils;
+package pl.ffWorkApp.time;
 
 import java.time.LocalDateTime;
 
@@ -23,7 +21,7 @@ public class TimeUtilsTest {
                 ", and end date: " + end.getHour() + ":" + end.getMinute() + ", is " + TimeUtils.timeBetween(start, end));
 
         System.out.println("\n* TimeRange Object Test*");
-        TimeUtils.TimeRange timeRange = new TimeUtils.TimeRange(start, end);
+        TimeRange timeRange = new TimeRange(start, end);
         System.out.println("Range start: " + timeRange.start() + "\nRange end: " + end);
 
         System.out.println("\n* Time Range Validation Test*");
@@ -31,7 +29,7 @@ public class TimeUtilsTest {
         System.out.println("Start date: " + start.getHour() + ":" + start.getMinute() + "\nEnd date: " +
                 beforeStart.getHour() + ":" + beforeStart.getMinute() + ".");
         try {
-            TimeUtils.TimeRange timeRangeToValidate = new TimeUtils.TimeRange(start, beforeStart);
+            TimeRange timeRangeToValidate = new TimeRange(start, beforeStart);
         } catch (IllegalArgumentException e) {
             System.out.println(e.getMessage());
         }
@@ -41,14 +39,14 @@ public class TimeUtilsTest {
         LocalDateTime end1 = TimeUtils.parse("2026-08-10 12:15");
         LocalDateTime start2 = TimeUtils.parse("2026-08-10 11:45");
         LocalDateTime end2 = TimeUtils.parse("2026-08-10 13:45");
-        TimeUtils.TimeRange timeRange1 = new TimeUtils.TimeRange(start1, end1);
-        TimeUtils.TimeRange timeRange2 = new TimeUtils.TimeRange(start2, end2);
+        TimeRange timeRange1 = new TimeRange(start1, end1);
+        TimeRange timeRange2 = new TimeRange(start2, end2);
         System.out.println("\n1st time range: " + timeRange1.start().getHour() + ":" + timeRange1.start().getMinute() +
                 " - " + timeRange1.end().getHour() + ":" + timeRange1.end().getMinute());
         System.out.println("2st time range: " + timeRange2.start().getHour() + ":" + timeRange2.start().getMinute() +
                 " - " + timeRange2.end().getHour() + ":" + timeRange2.end().getMinute());
         try {
-            System.out.println("Overlap: " + TimeUtils.overlaps(timeRange1, timeRange2));
+            System.out.println("Overlap: " + timeRange1.overlaps(timeRange2));
         } catch (IllegalArgumentException e) {
             System.out.println(e.getMessage());
         }
