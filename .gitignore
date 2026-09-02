@@ -1,0 +1,9 @@
+# Skompilowany kod (Maven)
+target/
+# Ustawienia IntelliJ IDEA
+.idea/
+*.iml
+# Logi i pliki tymczasowe
+*.log
+# Sekrety — NIGDY nie commituj haseł!
+.env
