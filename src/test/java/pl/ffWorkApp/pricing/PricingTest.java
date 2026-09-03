@@ -21,14 +21,14 @@ public class PricingTest {
     }
 
     private static void standardPricingTest() {
-        System.out.println("\n=== Standard Pricing Test ===");
+        System.out.println("\n* Standard Pricing Test *");
         System.out.println("Hourly rate: " + TEST_RESOURCE.hourlyRate());
         System.out.println("Booking duration: " + TEST_BOOKING.durationMinutes() + " minutes");
         System.out.println("Standard price: " + STANDARD_PRICING.price(TEST_BOOKING));
     }
 
     private static void happyHoursPricingTest() {
-        System.out.println("\n=== Happy Hours Pricing Test ===");
+        System.out.println("\n* Happy Hours Pricing Test *");
         HappyHoursPricing happyHoursPricing = new HappyHoursPricing();
         System.out.println("Hourly rate: " + TEST_RESOURCE.hourlyRate());
         System.out.println("Booking duration: " + TEST_BOOKING.durationMinutes() + " minutes");
@@ -36,7 +36,7 @@ public class PricingTest {
     }
 
     private static void discountTest() {
-        System.out.println("\n=== 30% Discount Test ===");
+        System.out.println("\n* 30% Discount Test *");
         Money normalPrice = STANDARD_PRICING.price(TEST_BOOKING);
         HappyHoursPricing happyHoursPricing = new HappyHoursPricing();
         Money discountedPrice = happyHoursPricing.price(TEST_BOOKING);
@@ -45,7 +45,7 @@ public class PricingTest {
     }
 
     private static void customDiscountTest() {
-        System.out.println("\n=== Custom Discount Test ===");
+        System.out.println("\n* Custom Discount Test *");
         BigDecimal discount = BigDecimal.valueOf(50);
         Money bookingPrice = STANDARD_PRICING.price(TEST_BOOKING);
         Money discountedPrice = bookingPrice.applyDiscount(discount);

@@ -4,34 +4,56 @@ import pl.ffWorkApp.money.Money;
 
 public class PaymentTest {
     static void main(String[] args) {
-        System.out.println("* Card Payment Creation Test *");
+        testCardPaymentCreation();
+        testInitialStatus();
+        testCapturePayment();
+        testInvalidCardNumber();
+        testPaymentToString();
+    }
+
+    private static void testPaymentToString() {
+        System.out.println("\n* Payment ToString Test *");
         Money amount = Money.of("100");
-        CardPayment testPayment = new CardPayment(amount, "Tst-001", "4321");
-        System.out.println("Payment ID: " + testPayment.getPaymentId());
-        System.out.println("Amount: " + testPayment.getAmount());
-        System.out.println("Card last 4 digits: " + testPayment.getCardLastFourDigits());
-        System.out.println("Payment status: " + testPayment.getStatus());
+        CardPayment payment = new CardPayment(amount, "Tst-001", "4321");
+        System.out.println(payment);
+    }
 
-        System.out.println("\n* Initial Status Test *");
-        if (testPayment.getStatus() == PaymentStatus.INITIATED) {
-            System.out.println("Status: " + testPayment.getStatus() + " - is correct!");
-        } else {
-            System.out.println("ERROR: Expected " + PaymentStatus.INITIATED + ", got: " + testPayment.getStatus());
-        }
-
-        System.out.println("\n* Capture Payment Test *");
-        testPayment.capture();
-        System.out.println("Payment status after capture: " + testPayment.getStatus());
-
+    private static void testInvalidCardNumber() {
         System.out.println("\n* Invalid Card Number Test *");
+        Money amount = Money.of("100");
         try {
-            new CardPayment(Money.of("100"), "Tst-002", "123");
-            System.out.println("Successful Card Payment!");
+            new CardPayment(amount, "Tst-002", "123");
         } catch (IllegalArgumentException e) {
             System.out.println(e.getMessage());
         }
+    }
 
-        System.out.println("\n* Payment ToString Test *");
-        System.out.println(testPayment);
+    private static void testCapturePayment() {
+        System.out.println("\n* Capture Payment Test *");
+        Money amount = Money.of("100");
+        CardPayment payment = new CardPayment(amount, "Tst-001", "4321");
+        System.out.println("Status before capture: " + payment.getStatus());
+        payment.capture();
+        System.out.println("Status after capture: " + payment.getStatus());
+    }
+
+    private static void testInitialStatus() {
+        System.out.println("\n* Initial Status Test *");
+        Money amount = Money.of("100");
+        CardPayment payment = new CardPayment(amount, "Tst-001", "4321");
+        if (payment.getStatus() == PaymentStatus.INITIATED) {
+        } else {
+            System.out.println("Expected: " + PaymentStatus.INITIATED + ", got: " + payment.getStatus());
+        }
+    }
+
+    private static void testCardPaymentCreation() {
+        System.out.println("\n* Card Payment Creation Test *");
+        Money amount = Money.of("100");
+        CardPayment payment = new CardPayment(amount, "Tst-001", "4321");
+        System.out.println("Payment ID: " + payment.getPaymentId());
+        System.out.println("Amount: " + payment.getAmount());
+        System.out.println("Card last 4 digits: " + payment.getCardLastFourDigits());
+        System.out.println("Payment status: " + payment.getStatus());
     }
 }
