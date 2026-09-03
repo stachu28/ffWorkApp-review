@@ -18,6 +18,15 @@ public class Invoice {
             User buyer,
             Money total,
             String itemDescription) {
+        validateDiscount(invoiceNumber, issueDate, buyer, total, itemDescription);
+        this.invoiceNumber = invoiceNumber;
+        this.issueDate = issueDate;
+        this.buyer = buyer;
+        this.total = total;
+        this.invoiceDescription = itemDescription;
+    }
+
+    private static void validateDiscount(String invoiceNumber, LocalDateTime issueDate, User buyer, Money total, String itemDescription) {
         if (invoiceNumber == null || invoiceNumber.isBlank()) {
             throw new IllegalArgumentException("Invoice number cannot be empty");
         }
@@ -33,11 +42,6 @@ public class Invoice {
         if (itemDescription == null || itemDescription.isBlank()) {
             throw new IllegalArgumentException("Item description cannot be empty");
         }
-        this.invoiceNumber = invoiceNumber;
-        this.issueDate = issueDate;
-        this.buyer = buyer;
-        this.total = total;
-        this.invoiceDescription = itemDescription;
     }
 
     public String getInvoiceNumber() {

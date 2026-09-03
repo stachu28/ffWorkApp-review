@@ -9,8 +9,15 @@ public class Money {
     private static final String currency = "PLN";
 
     public Money(BigDecimal amount) {
+        validateAmount(amount);
         this.amount = amount.setScale(2, RoundingMode.HALF_UP);
-        if (this.amount.compareTo(BigDecimal.ZERO) < 0) {
+    }
+
+    private static void validateAmount(BigDecimal amount) {
+        if (amount == null) {
+            throw new IllegalArgumentException("The amount cannot be null");
+        }
+        if (amount.compareTo(BigDecimal.ZERO) < 0) {
             throw new IllegalArgumentException("The amount cannot be negative!");
         }
     }
@@ -39,11 +46,18 @@ public class Money {
     }
 
     public Money applyDiscount(BigDecimal discountPercent) {
+        validateDiscount(discountPercent);
+        BigDecimal discount = discountPercent.divide(BigDecimal.valueOf(100)).multiply(amount);
+        return new Money(amount.subtract(discount));
+    }
+
+    private static void validateDiscount(BigDecimal discountPercent) {
+        if (discountPercent == null) {
+            throw new IllegalArgumentException("Discount percent cannot be null");
+        }
         if (discountPercent.compareTo(BigDecimal.ZERO) < 0 || discountPercent.compareTo(BigDecimal.valueOf(100)) > 0) {
             throw new IllegalArgumentException("Illegal rate! Discount must be between 0 - 100!");
         }
-        BigDecimal discount = discountPercent.divide(BigDecimal.valueOf(100)).multiply(amount);
-        return new Money(amount.subtract(discount));
     }
 
     @Override
