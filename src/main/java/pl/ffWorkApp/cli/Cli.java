@@ -158,7 +158,7 @@ public class Cli {
                     new IllegalArgumentException("Booking not found!"));
             Invoice invoice = billingService.toInvoice(booking);
             formatter.ok("You generated invoice: " + invoice.getInvoiceNumber());
-        } catch (Exception e) {
+        } catch (IllegalArgumentException e) {
             formatter.error(e.getMessage());
         }
     }
@@ -178,7 +178,7 @@ public class Cli {
             }
             Payment payment = paymentService.pay(bookingId, last4);
             formatter.ok("Payment successful: " + payment.getPaymentId());
-        } catch (Exception e) {
+        } catch (IllegalArgumentException e) {
             formatter.error(e.getMessage());
         }
     }
@@ -198,7 +198,7 @@ public class Cli {
             } else {
                 formatter.error("Unknown pricing policy");
             }
-        } catch (Exception e) {
+        } catch (IllegalArgumentException e) {
             formatter.error(e.getMessage());
         }
     }
@@ -209,8 +209,8 @@ public class Cli {
                 System.out.println(booking);
             }
             formatter.ok("Bookings listed: ");
-        } catch (Exception e) {
-            System.out.println(e.getMessage());
+        } catch (IllegalArgumentException e) {
+            formatter.error(e.getMessage());
         }
 
     }
@@ -223,8 +223,8 @@ public class Cli {
         try {
             String bookingId = parts[1];
             bookingService.cancel(bookingId);
-            formatter.ok("You confirmed booking: " + bookingId);
-        } catch (Exception e) {
+            formatter.ok("You canceled booking: " + bookingId);
+        } catch (IllegalArgumentException e) {
             formatter.error(e.getMessage());
         }
     }
@@ -238,32 +238,32 @@ public class Cli {
             String bookingId = parts[1];
             bookingService.confirm(bookingId);
             formatter.ok("You confirmed booking: " + bookingId);
-        } catch (Exception e) {
+        } catch (IllegalArgumentException e) {
             formatter.error(e.getMessage());
         }
     }
 
     private void book(String[] parts) {
+        if (parts.length < 5) {
+            formatter.error("Usage: BOOK <userEmail> <resourceName> <startIso> <endIso|durationMinutes>");
+            return;
+        }
         try {
             String email = parts[1];
             String resourceName = parts[2].replace("\"", "");
             LocalDateTime start = parser.parseDateTime(parts[3]);
-            User user = userRepository.findByEmail(email).orElseThrow(() ->
-                    new IllegalArgumentException("User not found!"));
-            Resource resource = resourceRepository.findByName(resourceName).orElseThrow(() ->
-                    new IllegalArgumentException("Resource not found!"));
             Booking booking;
             try {
                 int durationMinutes = Integer.parseInt(parts[4]);
-                booking = bookingService.book(user, resource, start, durationMinutes);
+                booking = bookingService.book(email, resourceName, start, durationMinutes);
             } catch (NumberFormatException e) {
                 LocalDateTime end = parser.parseDateTime(parts[4]);
-                booking = bookingService.book(user, resource, start, end);
+                booking = bookingService.book(email, resourceName, start, end);
             }
             formatter.ok("You added booking: " + booking.getId() + ", status: " + booking.getStatus()
                     + ", price: " + booking.getCalculatedPrice());
-        } catch (Exception e) {
-            System.out.println(e.getMessage());
+        } catch (IllegalArgumentException e) {
+            formatter.error(e.getMessage());
         }
     }
 
@@ -273,8 +273,8 @@ public class Cli {
                 System.out.println(resource.describe());
             }
             formatter.ok("Resources listed");
-        } catch (Exception e) {
-            System.out.println(e.getMessage());
+        } catch (IllegalArgumentException e) {
+            formatter.error(e.getMessage());
         }
     }
 
@@ -290,7 +290,7 @@ public class Cli {
             Device device = new Device(name, quantity, customHourlyRate);
             resourceRepository.add(device);
             formatter.ok("You added: " + device.describe());
-        } catch (Exception e) {
+        } catch (IllegalArgumentException e) {
             formatter.error(e.getMessage());
         }
     }
@@ -307,7 +307,7 @@ public class Cli {
             Desk desk = new Desk(name, type, customHourlyRate);
             resourceRepository.add(desk);
             formatter.ok("You added: " + desk.describe());
-        } catch (Exception e) {
+        } catch (IllegalArgumentException e) {
             formatter.error(e.getMessage());
         }
     }
@@ -328,8 +328,8 @@ public class Cli {
             Room room = new Room(name, hourlyRate, seats, equipment);
             resourceRepository.add(room);
             formatter.ok("You added room: " + room.describe());
-        } catch (Exception e) {
-            System.out.println(e.getMessage());
+        } catch (IllegalArgumentException e) {
+            formatter.error(e.getMessage());
         }
     }
 
@@ -339,8 +339,8 @@ public class Cli {
                 System.out.println(user);
             }
             formatter.ok("Users listed");
-        } catch (Exception e) {
-            System.out.println(e.getMessage());
+        } catch (IllegalArgumentException e) {
+            formatter.error(e.getMessage());
         }
     }
 
@@ -383,7 +383,7 @@ public class Cli {
             } else {
                 System.out.println("Unknown user type");
             }
-        } catch (Exception e) {
+        } catch (IllegalArgumentException e) {
             formatter.error(e.getMessage());
         }
     }

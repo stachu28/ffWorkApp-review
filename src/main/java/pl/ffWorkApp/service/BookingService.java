@@ -11,24 +11,42 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 public class BookingService {
+    private final UserRepository userRepository;
+    private final ResourceRepository resourceRepository;
     private final BookingRepository bookingRepository;
     private PricingPolicy pricingPolicy;
 
+
     public BookingService(UserRepository userRepository, ResourceRepository resourceRepository,
                           BookingRepository bookingRepository, PricingPolicy pricingPolicy) {
+        this.userRepository = userRepository;
+        this.resourceRepository = resourceRepository;
         this.bookingRepository = bookingRepository;
         this.pricingPolicy = pricingPolicy;
+    }
+
+    public Booking book(String userEmail, String resourceName, LocalDateTime start, LocalDateTime end) {
+        User user = userRepository.findByEmail(userEmail)
+                .orElseThrow(() -> new IllegalArgumentException("User not found!"));
+        Resource resource = resourceRepository.findByName(resourceName)
+                .orElseThrow(() -> new IllegalArgumentException("Resource not found!"));
+        return book(user, resource, start, end);
+    }
+
+    public Booking book(String userEmail, String resourceName, LocalDateTime start, int durationMinutes) {
+        User user = userRepository.findByEmail(userEmail)
+                .orElseThrow(() -> new IllegalArgumentException("User not found!"));
+        Resource resource = resourceRepository.findByName(resourceName)
+                .orElseThrow(() -> new IllegalArgumentException("Resource not found!"));
+        return book(user, resource, start, durationMinutes);
     }
 
     public Booking book(User user, Resource resource, LocalDateTime start, LocalDateTime end) {
         validateBookingInput(user, resource, start, end);
         validateResourceAvailability(resource, start, end);
         Booking booking = new Booking(user, resource, start, end);
-
         booking.setCalculatedPrice(pricingPolicy.price(booking));
-
         bookingRepository.add(booking);
-
         return booking;
     }
 
@@ -65,7 +83,6 @@ public class BookingService {
         List<Booking> bookings = bookingRepository.findByResource(resource);
         TimeRange requestedBookingRange = new TimeRange(start, end);
         int overlappingBookings = 0;
-
         for (Booking booking : bookings) {
             if (booking.getStatus() != BookingStatus.PENDING && booking.getStatus() != BookingStatus.CONFIRMED) {
                 continue;
@@ -78,7 +95,6 @@ public class BookingService {
         if (resource instanceof Device device) {
             return overlappingBookings < device.getQuantity();
         }
-
         return overlappingBookings == 0;
     }
 
