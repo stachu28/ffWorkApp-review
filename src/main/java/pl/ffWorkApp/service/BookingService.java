@@ -6,25 +6,39 @@ import pl.ffWorkApp.repository.BookingRepository;
 import pl.ffWorkApp.repository.ResourceRepository;
 import pl.ffWorkApp.repository.UserRepository;
 import pl.ffWorkApp.time.TimeRange;
-import pl.ffWorkApp.time.TimeUtils;
 
 import java.time.LocalDateTime;
 import java.util.List;
 
 public class BookingService {
-    private final UserRepository userRepository;
-    private final ResourceRepository resourceRepository;
     private final BookingRepository bookingRepository;
     private PricingPolicy pricingPolicy;
 
-    public BookingService(UserRepository userRepository, ResourceRepository resourceRepository, BookingRepository bookingRepository, PricingPolicy pricingPolicy) {
-        this.userRepository = userRepository;
-        this.resourceRepository = resourceRepository;
+    public BookingService(UserRepository userRepository, ResourceRepository resourceRepository,
+                          BookingRepository bookingRepository, PricingPolicy pricingPolicy) {
         this.bookingRepository = bookingRepository;
         this.pricingPolicy = pricingPolicy;
     }
 
     public Booking book(User user, Resource resource, LocalDateTime start, LocalDateTime end) {
+        validateBookingInput(user, resource, start, end);
+        validateResourceAvailability(resource, start, end);
+        Booking booking = new Booking(user, resource, start, end);
+
+        booking.setCalculatedPrice(pricingPolicy.price(booking));
+
+        bookingRepository.add(booking);
+
+        return booking;
+    }
+
+    private void validateResourceAvailability(Resource resource, LocalDateTime start, LocalDateTime end) {
+        if (!isResourceAvailable(resource, start, end)) {
+            throw new IllegalArgumentException("Resource is not available in selected timeframe");
+        }
+    }
+
+    private static void validateBookingInput(User user, Resource resource, LocalDateTime start, LocalDateTime end) {
         if (user == null) {
             throw new IllegalArgumentException("User cannot be null");
         }
@@ -37,16 +51,6 @@ public class BookingService {
         if (!start.isBefore(end)) {
             throw new IllegalArgumentException("End time must be after start time");
         }
-        if (!isResourceAvailable(resource, start, end)) {
-            throw new IllegalArgumentException("Resource is not available in selected timeframe");
-        }
-        Booking booking = new Booking(user, resource, start, end);
-
-        booking.setCalculatedPrice(pricingPolicy.price(booking));
-
-        bookingRepository.add(booking);
-
-        return booking;
     }
 
     public Booking book(User user, Resource resource, LocalDateTime start, int durationMinutes) {
@@ -79,30 +83,20 @@ public class BookingService {
     }
 
     public void confirm(String bookingId) {
-        Booking booking = bookingRepository.findById(bookingId).orElse(null);
-
-        if (booking == null) {
-            throw new IllegalArgumentException("Booking not found");
-        }
-        booking.confirm();
+        findBooking(bookingId).confirm();
     }
 
     public void cancel(String bookingId) {
-        Booking booking = bookingRepository.findById(bookingId).orElse(null);
-
-        if (booking == null) {
-            throw new IllegalArgumentException("Booking not found");
-        }
-        booking.cancel();
+        findBooking(bookingId).cancel();
     }
 
     public void complete(String bookingId) {
-        Booking booking = bookingRepository.findById(bookingId).orElse(null);
+        findBooking(bookingId).complete();
+    }
 
-        if (booking == null) {
-            throw new IllegalArgumentException("Booking not found");
-        }
-        booking.complete();
+    private Booking findBooking(String bookingId) {
+        return bookingRepository.findById(bookingId)
+                .orElseThrow(() -> new IllegalArgumentException("Booking not found: " + bookingId));
     }
 
     public void setPricingPolicy(PricingPolicy pricingPolicy) {
