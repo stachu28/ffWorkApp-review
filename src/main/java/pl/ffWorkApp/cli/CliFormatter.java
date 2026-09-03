@@ -5,5 +5,7 @@ public class CliFormatter {
         System.out.println("OK: " + massage);
     }
 
-    public void error(String massage) { System.out.println("ERROR: " + massage); }
+    public void error(String massage) {
+        System.out.println("ERROR: " + massage);
+    }
 }

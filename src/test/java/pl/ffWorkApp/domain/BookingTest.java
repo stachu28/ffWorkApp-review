@@ -1,9 +1,4 @@
-package test.java.pl.ffWorkApp.domain;
-
-import pl.ffWorkApp.domain.Booking;
-import pl.ffWorkApp.domain.IndividualUser;
-import pl.ffWorkApp.domain.Room;
-import pl.ffWorkApp.domain.User;
+package pl.ffWorkApp.domain;
 
 import java.time.LocalDateTime;
 import java.util.Set;

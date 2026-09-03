@@ -10,7 +10,7 @@ public class CommandParser {
         this.scanner = scanner;
     }
 
-    public String readCommand () {
+    public String readCommand() {
         return scanner.nextLine();
     }
 

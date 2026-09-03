@@ -1,4 +1,4 @@
-package test.java.pl.ffWorkApp.repository;
+package pl.ffWorkApp.repository;
 
 import pl.ffWorkApp.domain.Desk;
 import pl.ffWorkApp.domain.DeskType;

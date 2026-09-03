@@ -1,4 +1,4 @@
-package test.java.pl.ffWorkApp.repository;
+package pl.ffWorkApp.repository;
 
 import pl.ffWorkApp.domain.*;
 import pl.ffWorkApp.repository.inmemory.InMemoryBookingRepository;

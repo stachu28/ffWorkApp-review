@@ -1,6 +1,5 @@
-package test.java.pl.ffWorkApp.billing;
+package pl.ffWorkApp.billing;
 
-import pl.ffWorkApp.billing.Invoice;
 import pl.ffWorkApp.domain.CompanyUser;
 import pl.ffWorkApp.money.Money;
 

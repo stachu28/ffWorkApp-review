@@ -1,8 +1,5 @@
-package test.java.pl.ffWorkApp.cli;
+package pl.ffWorkApp.cli;
 
-import pl.ffWorkApp.cli.Cli;
-import pl.ffWorkApp.cli.CliFormatter;
-import pl.ffWorkApp.cli.CommandParser;
 import pl.ffWorkApp.pricing.StandardPricing;
 import pl.ffWorkApp.repository.BookingRepository;
 import pl.ffWorkApp.repository.ResourceRepository;

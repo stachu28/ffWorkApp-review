@@ -1,6 +1,4 @@
-package test.java.pl.ffWorkApp.money;
-
-import pl.ffWorkApp.money.Money;
+package pl.ffWorkApp.money;
 
 import java.math.BigDecimal;
 

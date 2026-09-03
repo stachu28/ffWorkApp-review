@@ -1,4 +1,4 @@
-package test.java.pl.ffWorkApp.service;
+package pl.ffWorkApp.service;
 
 import pl.ffWorkApp.domain.*;
 import pl.ffWorkApp.money.Money;
@@ -9,7 +9,6 @@ import pl.ffWorkApp.repository.UserRepository;
 import pl.ffWorkApp.repository.inmemory.InMemoryBookingRepository;
 import pl.ffWorkApp.repository.inmemory.InMemoryResourceRepository;
 import pl.ffWorkApp.repository.inmemory.InMemoryUserRepository;
-import pl.ffWorkApp.service.BookingService;
 
 import java.time.LocalDateTime;
 import java.util.Set;

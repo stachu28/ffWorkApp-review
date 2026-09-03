@@ -1,4 +1,4 @@
-package test.java.pl.ffWorkApp.repository;
+package pl.ffWorkApp.repository;
 
 import pl.ffWorkApp.domain.IndividualUser;
 import pl.ffWorkApp.domain.User;
